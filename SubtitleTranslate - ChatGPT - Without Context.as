@@ -132,6 +132,13 @@ string FilterSubtitle(string text) {
     return changed ? text.Trim() : text;
 }
 
+// PotPlayer treats an empty or whitespace-only result as a failed translation
+// and draws the original subtitle again, so text removed by the rules above
+// would reappear untranslated. A zero-width space is accepted as a translation
+// and draws nothing. Checked in PotPlayer 26.10.21: " ", U+00A0 and U+3000 all
+// fall back to the original when only the translation is displayed.
+const string GPT_FILTERED_SUBTITLE_BLANK = "\u200B";
+
 // Pre-configured values (auto-filled by installer)
 // No-context identifiers are prefixed to avoid conflicts with other subtitle translator scripts.
 const string GPT_WC_TRANSLATION_FAILURE_WARNING_PREFIX = "[Translation failed - please share a screenshot with the developer] ";
@@ -714,8 +721,16 @@ bool IsOverlongTranslation(const string &in translation, const string &in origin
 string Translate(string Text, string &in SrcLang, string &in DstLang) {
     RefreshConfiguration();
     LoadSubtitleFilters();
+    string originalText = Text;
     Text = FilterSubtitle(Text);
-    if (Text.Trim() == "") return "";
+    if (Text.Trim() == "") {
+        // Blank before filtering: nothing to translate. Blanked by the rules:
+        // hide it, because "" would make PotPlayer show the original text.
+        if (string(originalText).Trim() == "") return "";
+        SrcLang = "UTF8";
+        DstLang = "UTF8";
+        return GPT_FILTERED_SUBTITLE_BLANK;
+    }
 
     if (GPT_api_key == "") {
         HostPrintUTF8("API Key not configured. Please enter it in the settings menu.\n");
