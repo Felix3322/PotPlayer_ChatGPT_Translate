@@ -154,9 +154,12 @@ void TestSubtitleFilter() {
     Check(FilterSubtitle("cat, cats and cat!") == ", cats and !", "whole word does not remove part of another word");
     Check(FilterSubtitle("concatenate") == "concatenate", "whole word respects boundaries");
     string src = "en", dst = "fr";
-    Check(Translate("skip this", src, dst) == "", "exact match returns empty");
-    Check(Translate("my name is", src, dst) == "", "fully removed text returns empty");
-    Check(TestUrls.length() == 0, "empty result does not call API");
+    // PotPlayer draws the original subtitle again for an empty or whitespace-only
+    // result, so removed text must come back as a zero-width space (U+200B).
+    Check(Translate("skip this", src, dst) == "\xE2\x80\x8B", "exact match is blanked instead of left to PotPlayer's fallback");
+    Check(Translate("my name is", src, dst) == "\xE2\x80\x8B", "fully removed text is blanked");
+    Check(Translate("   ", src, dst) == "", "subtitle that was already blank stays empty");
+    Check(TestUrls.length() == 0, "blanked subtitles do not call API");
     TestResponses.insertLast("CHAT_OK");
     Check(Translate("my name is li si", src, dst) == "Translated", "filtered subtitle translates");
     Check(TestPayloads[0].find("li si") != -1 && TestPayloads[0].find("my name is") == -1, "request contains only filtered text");

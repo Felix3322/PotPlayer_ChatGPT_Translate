@@ -13,7 +13,7 @@ void TestVariant() {
     TestFilterExists = true;
     TestFilterFile = "contains=private \nexact=omit\n";
     string srcFilter = "en", dstFilter = "fr";
-    Check(Translate("omit", srcFilter, dstFilter) == "", "excluded subtitle skipped");
+    Check(Translate("omit", srcFilter, dstFilter) == "\xE2\x80\x8B", "excluded subtitle blanked");
     TestResponses.insertLast("CHAT_OK");
     Translate("private first", srcFilter, dstFilter);
     TestResponses.insertLast("CHAT_OK");
