@@ -163,13 +163,13 @@ This is the recommended method for normal users.
    Example model field:
 
    ```text
-   gpt-4.1-nano
+   gpt-6-luna
    ```
 
    Example with custom API endpoint:
 
    ```text
-   gpt-4.1-nano|https://api.openai.com/v1/chat/completions
+   gpt-6-luna|https://api.openai.com/v1/chat/completions
    ```
 
 7. Enter your API key if required.
@@ -249,7 +249,7 @@ The plugin mainly uses the **Model Name** field and the **API Key** field.
 If you only enter a model name, the plugin uses the default API URL configured by the script or installer.
 
 ```text
-gpt-4.1-nano
+gpt-6-luna
 ```
 
 ### Custom API Base URL
@@ -263,7 +263,7 @@ ModelName|API Base URL
 Example:
 
 ```text
-gpt-4.1-nano|https://api.openai.com/v1/chat/completions
+gpt-6-luna|https://api.openai.com/v1/chat/completions
 ```
 
 ### No-Key Endpoint
@@ -283,7 +283,7 @@ qwen2.5:7b|http://127.0.0.1:11434/v1/chat/completions|nullkey
 You can also use a model name with `nullkey` directly:
 
 ```text
-gpt-4.1-nano|nullkey
+qwen2.5:7b|nullkey
 ```
 
 This is useful when the installer or script already knows the default endpoint.
@@ -321,7 +321,7 @@ Available options:
 Example with several options:
 
 ```text
-gpt-4.1-nano|https://api.openai.com/v1/chat/completions|nullkey|500|retry1|context=3|cache=auto|smallmodel=1|checkhallucination=1
+gpt-6-luna|https://api.openai.com/v1/chat/completions|500|retry1|context=3|cache=auto|smallmodel=1|checkhallucination=1
 ```
 
 ### DeepSeek Thinking Mode (source scripts)
@@ -375,10 +375,10 @@ ModelName|API Base URL|nullkey(optional)|delay_ms(optional)|retryN(optional)|con
 
 ### OpenAI-Compatible Examples
 
+For the official OpenAI endpoint, the scripts use GPT-6 Luna in place of saved GPT-5, GPT-5 Mini and GPT-5 Nano IDs (including their dated snapshots). No reinstall or key change is needed after updating the scripts. Custom endpoints keep their configured model.
+
 ```text
-OpenAI GPT-5: gpt-5|https://api.openai.com/v1/chat/completions
-OpenAI GPT-5 Mini: gpt-5-mini|https://api.openai.com/v1/chat/completions
-OpenAI GPT-5 Nano: gpt-5-nano|https://api.openai.com/v1/chat/completions
+OpenAI GPT-6 Luna: gpt-6-luna|https://api.openai.com/v1/chat/completions
 OpenAI GPT-4.1: gpt-4.1|https://api.openai.com/v1/chat/completions
 OpenAI GPT-4.1 Mini: gpt-4.1-mini|https://api.openai.com/v1/chat/completions
 OpenAI GPT-4o: gpt-4o|https://api.openai.com/v1/chat/completions

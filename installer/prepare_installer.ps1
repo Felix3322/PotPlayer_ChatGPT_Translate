@@ -55,9 +55,7 @@ $tokenLimitsCompressed = (
 )
 
 $providers = @(
-    @{ Key = 'gpt-5';        Model = 'gpt-5';                ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
-    @{ Key = 'gpt-5-mini';   Model = 'gpt-5-mini';           ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
-    @{ Key = 'gpt-5-nano';   Model = 'gpt-5-nano';           ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
+    @{ Key = 'gpt-6-luna';        Model = 'gpt-6-luna';                ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
     @{ Key = 'gpt-4o';       Model = 'gpt-4o';               ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
     @{ Key = 'gpt-4.1';      Model = 'gpt-4.1';              ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
     @{ Key = 'gpt-4.1-mini'; Model = 'gpt-4.1-mini';         ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },

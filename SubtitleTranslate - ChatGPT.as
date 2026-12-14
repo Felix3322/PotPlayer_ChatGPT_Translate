@@ -27,19 +27,19 @@ string GetLoginTitle() {
 }
 
 string GetLoginDesc() {
-    return "{$CP949=모델 이름, API 주소, 선택적 nullkey, 지연(ms) 및 재시도 모드(0-3)를 입력하십시오 (예: gpt-5-nano|https://api.openai.com/v1/chat/completions|nullkey|500|retry1).$}"
+    return "{$CP949=모델 이름, API 주소, 선택적 nullkey, 지연(ms) 및 재시도 모드(0-3)를 입력하십시오 (예: gpt-6-luna|https://api.openai.com/v1/chat/completions|nullkey|500|retry1).$}"
          + "{$CP949=\n\n설치 프로그램에서 미리 구성한 값이 있다면 PotPlayer 패널에서 다시 설정하기 전까지 해당 값을 사용하며, 패널에서 설정하면 해당 설정이 항상 우선 적용됩니다.$}"
          + "{$CP949=\n\n선택적으로 cache=auto 또는 cache=off 를 추가하여 문맥 캐시 모드를 제어할 수 있으며, auto 는 지원되지 않을 경우 chat 방식으로 자동 전환됩니다.$}"
-         + "{$CP950=請輸入模型名稱、API 地址、可選的 nullkey、延遲毫秒與重試模式(0-3)（例如: gpt-5-nano|https://api.openai.com/v1/chat/completions|nullkey|500|retry1）。$}"
+         + "{$CP950=請輸入模型名稱、API 地址、可選的 nullkey、延遲毫秒與重試模式(0-3)（例如: gpt-6-luna|https://api.openai.com/v1/chat/completions|nullkey|500|retry1）。$}"
          + "{$CP950=\n\n如果安裝包已寫入預設配置，在 PotPlayer 面板中未重新設定之前會沿用這些配置；一旦在面板中調整，將始終以面板設定為準。$}"
          + "{$CP950=\n\n可選加上 cache=auto 或 cache=off 以控制上下文快取模式，auto 會在不支援時自動回退至 chat。$}"
-         + "{$CP936=请输入模型名称、API 地址、可选的 nullkey、延迟毫秒和重试模式(0-3)（例如: gpt-5-nano|https://api.openai.com/v1/chat/completions|nullkey|500|retry1）。$}"
+         + "{$CP936=请输入模型名称、API 地址、可选的 nullkey、延迟毫秒和重试模式(0-3)（例如: gpt-6-luna|https://api.openai.com/v1/chat/completions|nullkey|500|retry1）。$}"
          + "{$CP936=\n\n如果安装包已经写入默认配置，在 PotPlayer 面板中没有重新设置之前会继续使用这些配置；一旦在面板中修改，将始终以面板设置为准。$}"
          + "{$CP936=\n\n可选追加 cache=auto 或 cache=off 用于控制上下文缓存模式，auto 在不支持时会自动回退到 chat。$}"
          + "{$CP950=\n\n支援的服務商可追加 thinking=disabled 關閉思考，thinking=enabled 開啟，thinking=auto 使用預設值。$}"
          + "{$CP949=\n\n지원하는 API에서 thinking=disabled 로 사고 모드를 끄고, thinking=enabled 로 켜고, thinking=auto 로 기본값을 사용할 수 있습니다.$}"
          + "{$CP936=\n\n支持的服务商可追加 thinking=disabled 关闭思考，thinking=enabled 开启，thinking=auto 使用服务商默认值。$}"
-         + "{$CP0=Please enter the model name, API URL, optional 'nullkey', optional delay in ms, and retry mode 0-3 (e.g., gpt-5-nano|https://api.openai.com/v1/chat/completions|nullkey|500|retry1).$}"
+         + "{$CP0=Please enter the model name, API URL, optional 'nullkey', optional delay in ms, and retry mode 0-3 (e.g., gpt-6-luna|https://api.openai.com/v1/chat/completions|nullkey|500|retry1).$}"
          + "{$CP0=\n\nInstaller defaults will remain in effect until you update the settings in PotPlayer's panel, and any panel changes will always take priority.$}"
          + "{$CP0=\n\nOptionally append cache=auto or cache=off to control context caching. Auto falls back to chat when caching is unsupported.$}"
          + "{$CP0=\n\nFor OpenAI official API you can also append retention=24h (or cache24h) to extend prompt cache retention. For Gemini official API you can append gcache=cachedContents/... to reuse an explicit cache.$}"
@@ -145,7 +145,7 @@ const string GPT_FILTERED_SUBTITLE_BLANK = "\u200B";
 
 // Pre-configured values (auto-filled by installer)
 string GPT_pre_api_key = ""; // will be replaced during installation
-string GPT_pre_selected_model = "gpt-5-nano"; // will be replaced during installation
+string GPT_pre_selected_model = "gpt-6-luna"; // will be replaced during installation
 string GPT_pre_apiUrl = "https://api.openai.com/v1/chat/completions"; // will be replaced during installation
 string GPT_pre_delay_ms = "0"; // will be replaced during installation
 string GPT_pre_retry_mode = "0"; // will be replaced during installation
@@ -224,11 +224,37 @@ void EnsureInstallerDefaultsPersisted() {
     EnsureConfigDefault("gpt_check_hallucination", GPT_pre_check_hallucination);
 }
 
+// Keep custom providers unchanged, even if they use an OpenAI model ID.
+bool GPT_CTX_IsOfficialOpenAIEndpoint(const string &in url) {
+    string endpoint = string(url.Trim()).MakeLower();
+    if (endpoint.length() > 0 && endpoint.substr(endpoint.length() - 1, 1) == "/")
+        endpoint = endpoint.substr(0, endpoint.length() - 1);
+    return endpoint == "https://api.openai.com" ||
+           endpoint == "https://api.openai.com/v1" ||
+           endpoint == "https://api.openai.com/v1/chat/completions" ||
+           endpoint == "https://api.openai.com/v1/responses";
+}
+
+string GPT_CTX_ResolveOfficialModel(const string &in model, const string &in url) {
+    if (!GPT_CTX_IsOfficialOpenAIEndpoint(url))
+        return model;
+    if (model == "gpt-5" || model == "gpt-5-2025-08-07" ||
+        model == "gpt-5-mini" || model == "gpt-5-mini-2025-08-07" ||
+        model == "gpt-5-nano" || model == "gpt-5-nano-2025-08-07")
+        return "gpt-6-luna";
+    return model;
+}
+
+bool GPT_CTX_IsOfficialLuna(const string &in model, const string &in url) {
+    return model == "gpt-6-luna" && GPT_CTX_IsOfficialOpenAIEndpoint(url);
+}
+
 void RefreshConfiguration() {
     EnsureInstallerDefaultsPersisted();
     GPT_api_key = LoadInstallerConfig("gpt_api_key", GPT_pre_api_key, "wc_api_key");
     GPT_selected_model = LoadInstallerConfig("gpt_selected_model", GPT_pre_selected_model, "wc_selected_model");
     GPT_apiUrl = LoadInstallerConfig("gpt_apiUrl", GPT_pre_apiUrl, "wc_apiUrl");
+    GPT_selected_model = GPT_CTX_ResolveOfficialModel(GPT_selected_model, GPT_apiUrl);
     GPT_delay_ms = LoadInstallerConfig("gpt_delay_ms", GPT_pre_delay_ms, "wc_delay_ms");
     GPT_retry_mode = LoadInstallerConfig("gpt_retry_mode", GPT_pre_retry_mode, "wc_retry_mode");
     GPT_context_subtitle_count = LoadInstallerConfig("gpt_context_subtitle_count", GPT_pre_context_subtitle_count);
@@ -535,6 +561,7 @@ string ServerLogin(string User, string Pass) {
     string storedApiKey = (lowerPass == "nullkey" || (allowNullApiKey && Pass == "")) ? "nullkey" : Pass;
     bool isOfficial = IsOpenAIOfficialApiUrl(apiUrlLocal);
     bool isGemini = IsGeminiApiUrl(apiUrlLocal);
+    userModel = GPT_CTX_ResolveOfficialModel(userModel, apiUrlLocal);
     string verifyHeaders = BuildAuthHeaders(Pass);
     string testSystemMsg = "You are a test assistant.";
     string testUserMsg = "Hello";
@@ -548,7 +575,8 @@ string ServerLogin(string User, string Pass) {
         promptCacheRetentionToken,
         isGemini,
         geminiCachedContentToken,
-        thinkingModeToken
+        thinkingModeToken,
+        GPT_CTX_IsOfficialLuna(userModel, apiUrlLocal)
     );
     string testResponse = HostUrlGetString(apiUrlLocal, GPT_UserAgent, verifyHeaders, testRequestData);
     if (testResponse != "") {
@@ -602,7 +630,8 @@ string ServerLogin(string User, string Pass) {
             promptCacheRetentionToken,
             correctedIsGemini,
             geminiCachedContentToken,
-            thinkingModeToken
+            thinkingModeToken,
+            GPT_CTX_IsOfficialLuna(userModel, correctedApiUrl)
         );
         string correctedTestResponse = HostUrlGetString(correctedApiUrl, GPT_UserAgent, verifyHeaders, correctedTestRequestData);
         if (correctedTestResponse != "") {
@@ -879,9 +908,10 @@ string Translate(string Text, string &in SrcLang, string &in DstLang) {
     userMsg += "<CURRENT>\n" + Text + "\n</CURRENT>";
 
     bool isOpenAIOfficial = IsOpenAIOfficialApiUrl(GPT_apiUrl);
+    bool officialLuna = GPT_CTX_IsOfficialLuna(GPT_selected_model, GPT_apiUrl);
     bool isGeminiApi = IsGeminiApiUrl(GPT_apiUrl);
     bool enableOpenAIPromptCacheControls = isOpenAIOfficial;
-    string promptCacheRetention = isOpenAIOfficial ? NormalizePromptCacheRetention(GPT_prompt_cache_retention) : "";
+    string promptCacheRetention = isOpenAIOfficial && !officialLuna ? NormalizePromptCacheRetention(GPT_prompt_cache_retention) : "";
     string promptCacheKey = isOpenAIOfficial ? BuildPromptCacheKey(GPT_selected_model, sourceLabel, targetLabel) : "";
 
     string requestData = BuildChatPayload(
@@ -893,7 +923,8 @@ string Translate(string Text, string &in SrcLang, string &in DstLang) {
         promptCacheRetention,
         isGeminiApi,
         GPT_gemini_cached_content,
-        GPT_thinking_mode
+        GPT_thinking_mode,
+        officialLuna
     );
 
     string headers = BuildAuthHeaders(GPT_api_key);
@@ -1002,7 +1033,8 @@ string Translate(string Text, string &in SrcLang, string &in DstLang) {
                     promptCacheRetention,
                     isGeminiApi,
                     GPT_gemini_cached_content,
-                    GPT_thinking_mode
+                    GPT_thinking_mode,
+                    officialLuna
                 );
                 HostPrintUTF8("Prompt cache control fields are unsupported on this endpoint. Retrying without them.\n");
             }
@@ -1146,21 +1178,27 @@ string BuildChatPayload(
     const string &in promptCacheRetention,
     bool includeGeminiCachedContent,
     const string &in geminiCachedContent,
-    const string &in thinkingMode
+    const string &in thinkingMode,
+    bool officialLuna = false
 ) {
     string escapedModel = JsonEscape(modelName);
     string escapedSystem = JsonEscape(systemMsg);
     string escapedUser = JsonEscape(userMsg);
     string payload = "{\"model\":\"" + escapedModel + "\"";
 
-    payload += GPT_CTX_BuildThinkingFields(thinkingMode);
+    if (officialLuna) {
+        string mode = GPT_CTX_NormalizeThinkingMode(thinkingMode);
+        payload += mode == "enabled" ? ",\"reasoning_effort\":\"high\"" : ",\"reasoning_effort\":\"none\"";
+    } else {
+        payload += GPT_CTX_BuildThinkingFields(thinkingMode);
+    }
 
     string cacheKey = promptCacheKey.Trim();
     if (includePromptCacheControls && cacheKey != "")
         payload += ",\"prompt_cache_key\":\"" + JsonEscape(cacheKey) + "\"";
 
     string retention = NormalizePromptCacheRetention(promptCacheRetention);
-    if (includePromptCacheControls && retention != "")
+    if (!officialLuna && includePromptCacheControls && retention != "")
         payload += ",\"prompt_cache_retention\":\"" + JsonEscape(retention) + "\"";
 
     payload += ",\"messages\":[{\"role\":\"system\",\"content\":\"" + escapedSystem + "\"},{\"role\":\"user\",\"content\":\"" + escapedUser + "\"}]";
@@ -1308,7 +1346,10 @@ string TranslateWithResponses(
     const string &in promptCacheRetention,
     string &out failureReason
 ) {
-    string requestData = BuildResponsesPayload(modelName, systemMsg, userMsg, promptCacheKey, promptCacheRetention, GPT_thinking_mode);
+    string mode = GPT_thinking_mode;
+    if (GPT_CTX_IsOfficialLuna(modelName, responsesUrl) && mode == "auto")
+        mode = "disabled";
+    string requestData = BuildResponsesPayload(modelName, systemMsg, userMsg, promptCacheKey, promptCacheRetention, mode);
     string response = ExecuteSimple(responsesUrl, headers, requestData);
     if (response == "") {
         failureReason = "No response from Responses endpoint.";

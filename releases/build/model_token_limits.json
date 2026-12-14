@@ -2,6 +2,11 @@
   "default": 4096,
   "rules": [
     {
+      "type": "equals",
+      "value": "gpt-6-luna",
+      "tokens": 1050000
+    },
+    {
       "type": "prefix",
       "value": "gpt-5-nano",
       "tokens": 128000

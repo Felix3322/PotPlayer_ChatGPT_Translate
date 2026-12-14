@@ -82,7 +82,7 @@ struct WizardState {
     std::wstring install_dir;
     std::vector<std::wstring> versions{ kVariantWithContext };
     std::wstring api_key;
-    std::wstring model = L"gpt-5-nano";
+    std::wstring model = L"gpt-6-luna";
     std::wstring api_base = L"https://api.openai.com/v1/chat/completions";
     int delay_ms = 500;
     int retry_mode = 1;
@@ -405,9 +405,7 @@ bool EnsureDirExists(const std::filesystem::path& path) {
 
 const std::vector<ProviderConfig>& ApiProviders() {
     static const std::vector<ProviderConfig> providers = {
-        {L"gpt-5", L"gpt-5", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
-        {L"gpt-5-mini", L"gpt-5-mini", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
-        {L"gpt-5-nano", L"gpt-5-nano", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
+        {L"gpt-6-luna", L"gpt-6-luna", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
         {L"gpt-4o", L"gpt-4o", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
         {L"gpt-4.1", L"gpt-4.1", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
         {L"gpt-4.1-mini", L"gpt-4.1-mini", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},

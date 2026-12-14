@@ -72,7 +72,7 @@
    - **有語境**（翻譯品質較佳，延遲略高）。
    - **無語境**（速度較快，連貫性較弱）。
 5. **設定模型與 API 位址：**
-   - **模型名稱：**填入模型 ID（例如：`gpt-4.1-nano`）。
+   - **模型名稱：**填入模型 ID（例如：`gpt-6-luna`）。
    - **自訂 API 位址（可選）：**使用 `模型名稱|API 位址` 格式。
    - **不需要 Key 的介面：**先留空並驗證，通過後會寫入 `nullkey`。
 6. **輸入 API Key（如需要）：**
@@ -120,7 +120,7 @@
    你可僅輸入模型名稱，系統會使用預設 API 介面 URL。
    **範例：**
    ```
-   gpt-4.1-nano
+   gpt-6-luna
    ```
 
    或者，也可指定自訂 API 介面 URL，格式如下：
@@ -129,13 +129,13 @@
    ```
    **範例：**
    ```
-   gpt-4.1-nano|https://api.openai.com/v1/chat/completions
+   gpt-6-luna|https://api.openai.com/v1/chat/completions
    ```
 
    > **備註：**
    > 在新版插件（v1.5）中，如需支援第三方 API 且不使用 API Key，可於第二個參數填入 `nullkey`。例如：
    > ```
-   > gpt-4.1-nano|nullkey
+   > qwen2.5:7b|nullkey
    > ```
    > 或者：
    > ```
@@ -157,7 +157,7 @@
    >
    > 完整範例：
    > ```
-   > gpt-4.1-nano|https://api.openai.com/v1/chat/completions|nullkey|500|retry1|context=3|cache=auto|smallmodel=1|checkhallucination=1
+   > gpt-6-luna|https://api.openai.com/v1/chat/completions|500|retry1|context=3|cache=auto|smallmodel=1|checkhallucination=1
    > ```
 
 2. **API Key：**
@@ -197,10 +197,10 @@ deepseek-flash|https://api.deepseek.com/chat/completions|thinking=disabled
 
 以下為已支援或可用的模型介面範例：
 
+使用 OpenAI 官方端點時，更新腳本後，之前儲存的 GPT-5、GPT-5 Mini 和 GPT-5 Nano（含對應日期快照）會在請求時改用 GPT-6 Luna，不必重填金鑰。自訂端點的模型不變。
+
 ```
-OpenAI GPT-5: gpt-5|https://api.openai.com/v1/chat/completions
-OpenAI GPT-5 Mini: gpt-5-mini|https://api.openai.com/v1/chat/completions
-OpenAI GPT-5 Nano: gpt-5-nano|https://api.openai.com/v1/chat/completions
+OpenAI GPT-6 Luna: gpt-6-luna|https://api.openai.com/v1/chat/completions
 OpenAI GPT-4.1: gpt-4.1|https://api.openai.com/v1/chat/completions
 OpenAI GPT-4.1 Mini: gpt-4.1-mini|https://api.openai.com/v1/chat/completions
 Gemini Flash: gemini-3-flash-preview|https://generativelanguage.googleapis.com/v1beta/openai/chat/completions

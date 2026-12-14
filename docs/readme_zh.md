@@ -85,7 +85,7 @@
    - **有上下文**（翻译质量更好，延迟略高）。
    - **无上下文**（速度更快，连贯性略弱）。
 5. **配置模型与 API 地址：**
-   - **模型名称：**填写模型 ID（例如：`gpt-4.1-nano`）。
+   - **模型名称：**填写模型 ID（例如：`gpt-6-luna`）。
    - **自定义 API 地址（可选）：**使用 `模型名称|API 地址` 的格式。
    - **无需 Key 的接口：**请先留空并进行验证，验证通过后会写入 `nullkey`。
 6. **输入 API Key（如需要）：**
@@ -133,7 +133,7 @@
    你可以仅输入模型名称，这时会使用默认的 API 接口 URL。
    **示例：**
    ```
-   gpt-4.1-nano
+   gpt-6-luna
    ```
 
    或者，你也可以通过指定自定义 API 接口 URL，格式为：
@@ -142,13 +142,13 @@
    ```
    **示例：**
    ```
-   gpt-4.1-nano|https://api.openai.com/v1/chat/completions
+   gpt-6-luna|https://api.openai.com/v1/chat/completions
    ```
 
    > **备注：**
    > 在新版插件中（版本 1.5），如果需要支持第三方 API 接口且不使用 API Key，可以在第二个参数中填写 `nullkey`。例如：
    > ```
-   > gpt-4.1-nano|nullkey
+   > qwen2.5:7b|nullkey
    > ```
    > 或者：
    > ```
@@ -170,7 +170,7 @@
    >
    > 完整示例：
    > ```
-   > gpt-4.1-nano|https://api.openai.com/v1/chat/completions|nullkey|500|retry1|context=3|cache=auto|smallmodel=1|checkhallucination=1
+   > gpt-6-luna|https://api.openai.com/v1/chat/completions|500|retry1|context=3|cache=auto|smallmodel=1|checkhallucination=1
    > ```
 
 2. **API Key：**
@@ -213,10 +213,10 @@ deepseek-flash|https://api.deepseek.com/chat/completions|thinking=disabled
 
 以下是已支持或可用的模型接口示例：
 
+使用 OpenAI 官方接口时，更新脚本后，之前保存的 GPT-5、GPT-5 Mini 和 GPT-5 Nano（含对应日期快照）会在请求时改用 GPT-6 Luna，无需重填密钥。自定义接口的模型不变。
+
 ```
-OpenAI GPT-5: gpt-5|https://api.openai.com/v1/chat/completions
-OpenAI GPT-5 Mini: gpt-5-mini|https://api.openai.com/v1/chat/completions
-OpenAI GPT-5 Nano: gpt-5-nano|https://api.openai.com/v1/chat/completions
+OpenAI GPT-6 Luna: gpt-6-luna|https://api.openai.com/v1/chat/completions
 OpenAI GPT-4.1: gpt-4.1|https://api.openai.com/v1/chat/completions
 OpenAI GPT-4.1 Mini: gpt-4.1-mini|https://api.openai.com/v1/chat/completions
 Gemini Flash: gemini-3-flash-preview|https://generativelanguage.googleapis.com/v1beta/openai/chat/completions

@@ -48,6 +48,18 @@ void TestVariant() {
         AssertRequest(0, modes[i], "responses");
     }
 
+    // A migrated official install can use Responses without a legacy 24h override.
+    Fresh("auto");
+    HostSaveString("gpt_apiUrl", "https://api.openai.com/v1/chat/completions");
+    HostSaveString("gpt_selected_model", "gpt-5-mini");
+    HostSaveString("gpt_context_cache_mode", "auto");
+    HostSaveString("gpt_prompt_cache_retention", "24h");
+    TestResponses.insertLast("RESPONSES_OK");
+    string lunaSrc = "en", lunaDst = "zh";
+    Check(Translate("The train leaves at 7:15.", lunaSrc, lunaDst) == "Translated", "Luna Responses translation succeeds");
+    Check(TestUrls.length() == 1 && TestUrls[0] == "https://api.openai.com/v1/responses", "Luna uses the official Responses endpoint");
+    AssertRequest(0, "disabled", "responses_luna");
+
     // Responses rejection falls back to chat, with the explicit mode intact.
     Fresh("disabled");
     HostSaveString("gpt_context_cache_mode", "auto");

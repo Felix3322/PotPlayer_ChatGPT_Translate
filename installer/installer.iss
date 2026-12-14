@@ -1181,7 +1181,7 @@ begin
   SkipVerifyButton.OnClick := @SkipVerifyButtonClick;
   CurrentTop := CurrentTop + SkipVerifyButton.Height + FieldGap;
 
-  PresetCombo.ItemIndex := 2;
+  PresetCombo.ItemIndex := 0; { First generated preset is GPT-6 Luna. }
   ApplySelectedPreset;
 end;
 
