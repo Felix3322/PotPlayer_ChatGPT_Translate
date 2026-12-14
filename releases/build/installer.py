@@ -50,18 +50,8 @@ def _format_language_strings(strings):
 # 重要：预设使用完整 chat/completions 端点（例如 https://api.openai.com/v1/chat/completions）
 API_PROVIDERS = {
     # Official OpenAI presets
-    "gpt-5": {
-        "model": "gpt-5",
-        "api_base": "https://api.openai.com/v1/chat/completions",
-        "purchase_page": "https://platform.openai.com/account/billing"
-    },
-    "gpt-5-mini": {
-        "model": "gpt-5-mini",
-        "api_base": "https://api.openai.com/v1/chat/completions",
-        "purchase_page": "https://platform.openai.com/account/billing"
-    },
-    "gpt-5-nano": {
-        "model": "gpt-5-nano",
+    "gpt-6-luna": {
+        "model": "gpt-6-luna",
         "api_base": "https://api.openai.com/v1/chat/completions",
         "purchase_page": "https://platform.openai.com/account/billing"
     },
@@ -1241,8 +1231,8 @@ class InstallerWizard(QtWidgets.QWizard):
         self.install_dir = ''
         self.versions = ['with_context']
         self.api_key = ''
-        self.model = API_PROVIDERS["gpt-5-nano"]["model"]
-        self.api_base = API_PROVIDERS["gpt-5-nano"]["api_base"]
+        self.model = API_PROVIDERS["gpt-6-luna"]["model"]
+        self.api_base = API_PROVIDERS["gpt-6-luna"]["api_base"]
         # Recommended default profile for highest cache hit probability on official OpenAI.
         self.delay_ms = 500
         self.retry_mode = 1

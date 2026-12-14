@@ -46,6 +46,45 @@ void TestDefaultsAndRefresh() {
     RefreshConfiguration();
     RecordPayload(ChatPayload("deepseek-v4-pro", "System", "Text", GPT_thinking_mode), "chat", "auto");
 }
+void TestLunaMigration() {
+    const string official = "https://api.openai.com/v1/chat/completions";
+    ResetHost();
+    RefreshConfiguration();
+    Check(GPT_selected_model == "gpt-6-luna", "clean install defaults to Luna");
+
+    Fresh();
+    HostSaveString(TestPrefix() + "apiUrl", official);
+    HostSaveString(TestPrefix() + "selected_model", "gpt-5-nano-2025-08-07");
+    HostSaveString(TestPrefix() + "prompt_cache_retention", "24h");
+    TestResponses.insertLast("CHAT_OK");
+    string src = "en", dst = "zh";
+    Check(Translate("The train leaves at 7:15.", src, dst) == "Translated", "official saved legacy model translates via mocked Host");
+    Check(TestUrls[0] == official, "migration preserves the official endpoint");
+    AssertRequest(0, "auto", "luna_chat");
+    Check(HostLoadString(TestPrefix() + "selected_model", "") == "gpt-5-nano-2025-08-07", "runtime migration does not overwrite legacy settings");
+
+    Fresh("enabled");
+    TestResponses.insertLast("CHAT_OK");
+    Check(ServerLogin("gpt-5-mini|" + official + "|thinking=enabled", "nullkey") == "200 ok", "official legacy login validates using Luna");
+    AssertRequest(0, "enabled", "luna_chat");
+
+    Fresh("disabled");
+    HostSaveString(TestPrefix() + "apiUrl", "https://api.openai.com.example/v1/chat/completions");
+    HostSaveString(TestPrefix() + "selected_model", "gpt-5-nano");
+    RefreshConfiguration();
+    Check(GPT_selected_model == "gpt-5-nano", "retired ID on a gateway containing the official hostname is untouched");
+    HostSaveString(TestPrefix() + "apiUrl", official);
+    HostSaveString(TestPrefix() + "selected_model", "gpt-5-nano-custom");
+    RefreshConfiguration();
+    Check(GPT_selected_model == "gpt-5-nano-custom", "unlisted model on the official endpoint is untouched");
+
+    Fresh("disabled");
+    HostSaveString(TestPrefix() + "selected_model", "gpt-6-luna");
+    TestResponses.insertLast("CHAT_OK");
+    Check(Translate("The train leaves at 7:15.", src, dst) == "Translated", "gateway Luna retains its request format");
+    AssertRequest(0, "disabled", "gateway_luna");
+}
+
 void TestLoginSuccessAndTranslation() {
     Fresh();
     TestResponses.insertLast("CHAT_OK");
@@ -178,6 +217,7 @@ void TestSubtitleFilter() {
 void Main() {
     TestNormalizationAndBuilders();
     TestDefaultsAndRefresh();
+    TestLunaMigration();
     TestLoginSuccessAndTranslation();
     TestFailedAndInvalidLogin();
     TestCorrectedEndpointAndLogout();

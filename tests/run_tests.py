@@ -43,7 +43,14 @@ def validate_payload(kind: str, mode: str, raw: str) -> None:
             assert isinstance(message["content"][0]["text"], str)
     else:
         assert all(isinstance(message["content"], str) for message in data[field])
-    if mode == "auto":
+    if kind == "luna_chat":
+        assert data["model"] == "gpt-6-luna"
+        assert data["reasoning_effort"] == ("high" if mode == "enabled" else "none")
+        allowed.add("reasoning_effort")
+        if "prompt_cache_key" in data:
+            assert data["prompt_cache_key"]
+            allowed.add("prompt_cache_key")
+    elif mode == "auto":
         assert "thinking" not in data and "reasoning" not in data
     elif responses:
         assert data["reasoning"] == {"effort": "none" if mode == "disabled" else "high"}
@@ -53,6 +60,10 @@ def validate_payload(kind: str, mode: str, raw: str) -> None:
         assert data["thinking"] == {"type": mode}
         assert "reasoning" not in data
         allowed.add("thinking")
+    if kind == "responses_luna":
+        assert data["model"] == "gpt-6-luna"
+        assert data["prompt_cache_key"]
+        allowed.add("prompt_cache_key")
     if kind in {"chat_cache", "responses_cache", "chat_has_cache"}:
         allowed |= {"prompt_cache_key", "prompt_cache_retention"}
         assert data["prompt_cache_retention"] == "24h"
@@ -65,6 +76,8 @@ def validate_payload(kind: str, mode: str, raw: str) -> None:
     # An exact key set detects accidental provider-forced or extra fields and
     # proves auto retains the old request shape (including requested caches).
     assert set(data) == allowed, f"Unexpected keys: {set(data) ^ allowed}"
+    if kind == "gateway_luna":
+        assert data["model"] == "gpt-6-luna"
     if kind.endswith("_escaped"):
         assert data["model"] == 'model"/\\'
         contents = [message["content"] for message in data[field]]
