@@ -406,9 +406,6 @@ bool EnsureDirExists(const std::filesystem::path& path) {
 const std::vector<ProviderConfig>& ApiProviders() {
     static const std::vector<ProviderConfig> providers = {
         {L"gpt-6-luna", L"gpt-6-luna", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
-        {L"gpt-4o", L"gpt-4o", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
-        {L"gpt-4.1", L"gpt-4.1", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
-        {L"gpt-4.1-mini", L"gpt-4.1-mini", L"https://api.openai.com/v1/chat/completions", L"https://platform.openai.com/account/billing", false},
         {L"ollama", L"glm-4", L"http://xxx.xxx.xxx.xxx:11434/v1/chat/completions", L"pass", true},
         {L"gemini-flash", L"gemini-3-flash-preview", L"https://generativelanguage.googleapis.com/v1beta/openai/", L"https://aistudio.google.com/app/apikey", false},
         {L"__CUSTOM__", L"", L"", L"", false},

@@ -55,21 +55,6 @@ API_PROVIDERS = {
         "api_base": "https://api.openai.com/v1/chat/completions",
         "purchase_page": "https://platform.openai.com/account/billing"
     },
-    "gpt-4o": {
-        "model": "gpt-4o",
-        "api_base": "https://api.openai.com/v1/chat/completions",
-        "purchase_page": "https://platform.openai.com/account/billing"
-    },
-    "gpt-4.1": {
-        "model": "gpt-4.1",
-        "api_base": "https://api.openai.com/v1/chat/completions",
-        "purchase_page": "https://platform.openai.com/account/billing"
-    },
-    "gpt-4.1-mini": {
-        "model": "gpt-4.1-mini",
-        "api_base": "https://api.openai.com/v1/chat/completions",
-        "purchase_page": "https://platform.openai.com/account/billing"
-    },
     # 示例第三方：需 OpenAI-兼容接口（路径中一般包含 /v1/chat/completions）
     # 如你有网关给的是完整 endpoint（.../chat/completions），也能用，代码会自动规范化
     "ollama": {

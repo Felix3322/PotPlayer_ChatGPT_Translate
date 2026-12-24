@@ -21,6 +21,8 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           python3 -c 'import os; from scripts.package_release import validate_version; validate_version(os.environ["RELEASE_TAG"])'
+      - name: Test model presets and metadata
+        run: python3 -m unittest discover -s tests -p 'test_model_presets.py' -v
       - name: Test release staging and checksums
         run: python3 -m unittest discover -s tests -p 'test_release_*.py' -v
       - name: Download pinned AngelScript SDK

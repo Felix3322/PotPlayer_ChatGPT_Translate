@@ -56,9 +56,6 @@ $tokenLimitsCompressed = (
 
 $providers = @(
     @{ Key = 'gpt-6-luna';        Model = 'gpt-6-luna';                ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
-    @{ Key = 'gpt-4o';       Model = 'gpt-4o';               ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
-    @{ Key = 'gpt-4.1';      Model = 'gpt-4.1';              ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
-    @{ Key = 'gpt-4.1-mini'; Model = 'gpt-4.1-mini';         ApiBase = 'https://api.openai.com/v1/chat/completions';               PurchasePage = 'https://platform.openai.com/account/billing'; AllowCustomModel = $false },
     @{ Key = 'ollama';       Model = 'glm-4';               ApiBase = 'http://localhost:11434/v1/chat/completions';               PurchasePage = 'pass';                                         AllowCustomModel = $true  },
     @{ Key = 'gemini-flash'; Model = 'gemini-3-flash-preview'; ApiBase = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'; PurchasePage = 'https://aistudio.google.com/app/apikey'; AllowCustomModel = $false },
     @{ Key = '__CUSTOM__';   Model = '';                    ApiBase = '';                                                         PurchasePage = '';                                             AllowCustomModel = $true  }
